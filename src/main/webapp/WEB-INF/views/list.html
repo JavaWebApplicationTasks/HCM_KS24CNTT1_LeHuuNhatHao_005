@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách địa danh</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; display: flex; flex-direction: column; min-height: 100vh; }
+
+        /* Header & Footer */
+        .header, .footer { background-color: #d2e4d2; border: 1px solid #999; text-align: center; padding: 15px; font-size: 20px; font-weight: bold; }
+
+        .container { flex: 1; padding: 20px; max-width: 1000px; margin: 0 auto; width: 90%; }
+
+        /* Toolbar: Search & Add */
+        .toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .search-box { display: flex; gap: 5px; border: 1px solid #999; padding: 10px; width: 60%; }
+        .search-box input { flex: 1; padding: 8px; border: 1px solid #ccc; }
+        .btn-action { padding: 8px 25px; border: 1px solid #999; background: white; cursor: pointer; }
+        .btn-add { padding: 10px 40px; border: 1px solid #999; background: white; cursor: pointer; text-decoration: none; color: black; }
+        .btn-add:hover { background-color: #f0f0f0; }
+
+        /* Table */
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        table, th, td { border: 1px solid #666; }
+        th, td { padding: 10px; text-align: center; }
+        th { font-weight: bold; background-color: #f9f9f9; }
+
+        .empty-msg { padding: 20px; color: red; font-style: italic; text-align: center; border: 1px solid #ccc; margin-top: 20px;}
+        a { color: blue; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .action-links a { color: black; }
+    </style>
+</head>
+<body>
+
+<div class="header">Header</div>
+
+<div class="container">
+    <div class="toolbar">
+        <div class="search-box">
+            <input type="text" placeholder="Search...">
+            <button class="btn-action">Search</button>
+        </div>
+        <a th:href="@{/attractions/add}" class="btn-add">Add</a>
+    </div>
+
+    <div th:if="${#lists.isEmpty(attractions)}" class="empty-msg">
+        Chưa có địa danh nào trong danh sách quảng bá
+    </div>
+
+    <table th:unless="${#lists.isEmpty(attractions)}">
+        <thead>
+        <tr>
+            <th>STT</th>
+            <th>Tên địa danh</th>
+            <th>Tỉnh/Thành phố</th>
+            <th>Đánh giá</th>
+            <th>Hình ảnh</th>
+            <th>Hành động</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="item, state : ${attractions}">
+            <td th:text="${state.count}">1</td>
+            <td th:text="${item.name}">Vịnh Hạ Long</td>
+            <td th:text="${item.location}">Quảng Ninh</td>
+            <td th:text="${item.rating}">5.0</td>
+            <td>
+                <a th:href="@{'/uploads/' + ${item.coverImage}}" target="_blank"
+                   th:if="${item.coverImage != null and item.coverImage != ''}">Hiển thị ảnh</a>
+                <span th:unless="${item.coverImage != null and item.coverImage != ''}">Không có ảnh</span>
+            </td>
+            <td class="action-links">
+                <a th:href="@{/attractions/edit/{id}(id=${item.id})}">Sửa</a> |
+                <a th:href="@{/attractions/delete/{id}(id=${item.id})}"
+                   onclick="return confirm('Bạn có chắc chắn muốn xóa địa danh này không?');">Xóa</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="footer">Footer</div>
+
+</body>
+</html>
